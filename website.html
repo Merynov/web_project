@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Варіант 2</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .container {
+            display: grid;
+            height: 100vh;
+            grid-template-columns: 20% 1fr 20%; 
+            grid-template-rows: 80px 1fr 1fr 80px;
+            grid-template-areas: 
+                "header header header"
+                "sidebar main box4"
+                "sidebar main box5"
+                "sidebar footer footer";
+            gap: 0;
+            border: 2px solid black;
+            background-color: black;
+        }
+
+        .block {
+            padding: 20px;
+            position: relative;
+            border: 1px solid black;
+        }
+
+        .number {
+            position: absolute;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .header {
+            grid-area: header;
+            background-color: #cfe2f3;
+            display: flex;
+            align-items: center;
+        }
+        .header .number { right: 10px; bottom: 10px; }
+        
+        .header-title {
+            border: 1px solid black;
+            background: white;
+            padding: 5px 20px;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+            background-color: #e2f0d9;
+        }
+        .sidebar .number { right: 10px; top: 50%; }
+
+        .main {
+            grid-area: main;
+            background-color: #ffffff;
+        }
+        .main .number { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 2em; }
+
+        .box4 {
+            grid-area: box4;
+            background-color: #e2f0d9;
+        }
+        .box4 .number { left: 10px; top: 50%; }
+
+        .box5 {
+            grid-area: box5;
+            background-color: #fce5cd;
+        }
+        .box5 .number { left: 10px; top: 50%; }
+
+        .footer {
+            grid-area: footer;
+            background-color: #cfe2f3;
+            display: flex;
+            align-items: center;
+        }
+        .footer .number { right: 10px; bottom: 10px; }
+        
+        .footer-title {
+            border: 1px solid black;
+            background: white;
+            padding: 5px 20px;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        nav ul li { margin-bottom: 5px; }
+        nav ul li a { text-decoration: none; color: blue; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="block header">
+            <div class="header-title">Website</div>
+        </div>
+
+        <div class="block sidebar">
+            <h4>Ліва панель</h4>
+            <p>Текст сайдбару, який займає всю висоту зліва.</p>
+        </div>
+
+        <div class="block main">
+            <h2>Основний контент</h2>
+            <p>Тут розміщується головна інформація сторінки.</p>
+        </div>
+
+        <div class="block box4">
+            <h4>Меню</h4>
+            <nav>
+                <ul>
+                    <li><a href="#">Головна</a></li>
+                    <li><a href="#">Новини</a></li>
+                    <li><a href="#">Про нас</a></li>
+                </ul>
+            </nav>
+            
+        </div>
+
+        <div class="block box5">
+            <p>Контактна інформація:</p>
+            <p>poshta@gmail.com</p>
+            <p>+380971234567</p>
+           
+        </div>
+
+        <div class="block footer">
+            <div class="footer-title">Y - Футер</div>
+        </div>
+    </div>
+
+</body>
+</html>
